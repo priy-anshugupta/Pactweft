@@ -1,0 +1,26 @@
+# Only the files required by the two build stages.
+**
+!app.py
+!cloud.py
+!domain.py
+!engine.py
+!identity.py
+!lab.py
+!planner.py
+!quality.py
+!storage.py
+!requirements.txt
+!web/
+web/*
+!web/*.ts
+!web/*.tsx
+!web/*.css
+!web/index.html
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+**/*.env*
+**/.npmrc
+**/*.pem
+**/*.key
+**/*.sqlite*

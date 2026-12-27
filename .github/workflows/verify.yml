@@ -1,0 +1,49 @@
+name: Verify Pactweft
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PACT_AI: offline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: python -m pip install -r requirements.txt
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+      - run: python -m pytest -q
+      - name: Check all three attacks in a fresh database
+        run: PACT_DB="$RUNNER_TEMP/lab.sqlite" python -m lab verify
+      - name: Check the bundled site and API together
+        run: |
+          PACT_DB="$RUNNER_TEMP/smoke.sqlite" python - <<'PY'
+          from fastapi.testclient import TestClient
+          from app import app
+
+          with TestClient(app) as client:
+              assert client.get("/healthz").json() == {"ok": True}
+              page = client.get("/")
+              assert page.status_code == 200 and "/assets/" in page.text
+              assert client.get("/api/v1/session").json()["model"] is None
+              assert client.get("/api/v1/agents").status_code == 200
+          PY
