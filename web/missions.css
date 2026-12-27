@@ -1,0 +1,436 @@
+.title .missionGoal {
+  max-width: 66ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+#result-start {
+  scroll-margin-top: 72px;
+  outline: none;
+}
+.playback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 22px 0 0;
+}
+.playback button {
+  min-height: 36px;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.playback [aria-pressed="true"] {
+  background: #134b3f;
+  color: white;
+}
+.trustMove .scores .loss {
+  border-color: var(--red);
+  background: #fff3ef;
+}
+.walkNote,
+.minor,
+.scoreHint,
+.future span {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.lesson .walkNote {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.missionActions,
+.pickList,
+.guidebar,
+.handoffStrip {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.pickList {
+  gap: 6px;
+  margin: 0 0 20px;
+}
+.pickList button {
+  background: white;
+  border: 1px solid var(--line);
+}
+.pickList button[aria-pressed="true"] {
+  color: #f3fff6;
+  background: #104c40;
+  border-color: #104c40;
+}
+.cloudEditor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.cloudBrief,
+.zoneEdit,
+.comms {
+  padding: clamp(18px, 2vw, 34px);
+  min-width: 0;
+}
+.cloudBrief {
+  background: #f1f7f1;
+}
+.cloudBrief > small {
+  display: block;
+  color: var(--green);
+  margin: 0 0 14px;
+}
+.cloudEditor p {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 10px 0 18px;
+}
+.cloudBrief .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cloudEditor label {
+  font-size: 13px;
+  font-weight: 650;
+}
+.cloudEditor input[type="number"],
+.customRows input {
+  background: white;
+  border: 1px solid #c7d6cf;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  min-height: 40px;
+}
+.cloudEditor input:focus,
+.customRows input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+.cloudBrief .fields input {
+  margin-top: 5px;
+  font-size: 16px;
+}
+.cloudEditor input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.cloudEditor .check,
+.zoneRow label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cloudEditor .check {
+  margin: 18px 0 8px;
+}
+.cloudBrief .primary {
+  margin-top: 20px;
+}
+.zoneRow {
+  display: grid;
+  grid-template-columns: 1.35fr 1.1fr 1fr 0.93fr;
+  gap: 9px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.zoneRow small {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.zoneEdit button {
+  color: var(--green);
+  margin-top: 10px;
+}
+.customRows {
+  table-layout: fixed;
+  width: 100%;
+}
+.customRows td:first-child {
+  width: 35%;
+}
+.guidebar {
+  padding: 10px 4%;
+  background: #d6f3df;
+  color: #103932;
+  font-size: 14px;
+}
+.guidebar span {
+  flex: auto;
+}
+.guidebar button {
+  min-height: 34px;
+  border: 1px solid #95c9ae;
+  font-size: 13px;
+}
+.guidebar button:hover {
+  background: white;
+}
+.tourline,
+.future,
+.handoffStrip {
+  margin: 16px 0;
+  background: #e3f2e8;
+  border-radius: 12px;
+  padding: 15px 20px;
+  color: #154636;
+  font-size: 14px;
+}
+.handoffStrip {
+  font-weight: 650;
+}
+.handoffStrip .danger {
+  color: var(--red);
+}
+.handoffStrip span:last-child {
+  margin-left: auto;
+}
+.board.handoff {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(310px, 1fr);
+  gap: 0;
+  margin: 18px 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+}
+.handoff .sky {
+  border-radius: 0;
+}
+.handoff .skyFoot .link {
+  color: #ceffdf;
+}
+.nodeLayer button.cut span {
+  background: #892632;
+  color: #fff;
+  border-color: #ffaaaa;
+  box-shadow: 0 0 14px #ff544a77;
+}
+.nodeLayer .cut span:before {
+  content: "× ";
+  font-weight: 800;
+}
+.nodeLayer .assigned span {
+  background: #c5f9d8;
+  color: #0e3832;
+  border-color: #75d6a3;
+  box-shadow: 0 0 13px #95ffc855;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nodeLayer .assigned span,
+  .nodeLayer .cut span {
+    animation: highlight 0.7s ease-out;
+  }
+  @keyframes highlight {
+    from {
+      transform: scale(1.18);
+      box-shadow: 0 0 20px #ffffffbb;
+    }
+  }
+}
+.comms .minor {
+  margin: 6px 0 12px;
+}
+.comms ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 350px;
+  overflow: auto;
+}
+.comms li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  border-top: 1px solid var(--line);
+  padding: 12px 6px 12px 0;
+  overflow-wrap: anywhere;
+}
+.comms li span {
+  color: var(--green);
+  font: 12px/1.8 var(--mono);
+  min-width: 24px;
+}
+.comms li b {
+  margin-right: 5px;
+}
+.comms li.denial,
+.comms li.denial span {
+  color: var(--red);
+}
+.decision,
+.trustMove {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 22px 26px;
+  border-radius: 16px;
+  margin: 18px 0;
+}
+.decision p,
+.future p {
+  margin: 6px 0 0;
+}
+.decision p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.future p {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.scoreline {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+.scoreline i {
+  height: 6px;
+  background: #a4b9af;
+  border-radius: 5px;
+}
+.scoreline i + i {
+  background: var(--green);
+}
+.loss .scoreline i + i {
+  background: var(--red);
+}
+.loss h3 {
+  color: var(--red);
+}
+.trustMove .future {
+  margin-bottom: 0;
+}
+.attackSheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  text-align: left;
+  font-size: 14px;
+}
+.attackSheet td,
+.attackSheet th {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.attackSheet th {
+  background: #edf5ef;
+  font-size: 13px;
+}
+.attackSheet td:nth-child(3) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.outcome summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--green);
+  margin: 16px 0;
+}
+.outcome details p {
+  font-size: 14px;
+}
+@media (max-width: 1120px) {
+  .cloudEditor {
+    grid-template-columns: 1fr;
+  }
+  .zoneEdit {
+    grid-row: 1;
+  }
+  .zoneRow {
+    grid-template-columns: 1.15fr repeat(3, 1fr);
+  }
+}
+@media (max-width: 940px) {
+  .board.handoff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .pickList button {
+    padding: 0 9px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .guidebar {
+    gap: 4px 10px;
+  }
+  .guidebar span {
+    width: 100%;
+    font-size: 12px;
+  }
+  .zoneRow {
+    gap: 5px;
+    grid-template-columns: 1.45fr 1fr 1fr 0.85fr;
+  }
+  .zoneRow small {
+    font-size: 10px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .zoneRow label {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .zoneRow input[type="number"] {
+    padding: 4px;
+    font-size: 14px;
+    appearance: textfield;
+  }
+  .zoneRow input::-webkit-inner-spin-button {
+    display: none;
+  }
+  .zoneEdit,
+  .cloudBrief,
+  .decision,
+  .trustMove {
+    padding: 16px;
+  }
+  .handoffStrip span:last-child {
+    margin: 0;
+  }
+  .attackSheet table,
+  .attackSheet tbody,
+  .attackSheet tr,
+  .attackSheet td {
+    display: block;
+  }
+  .attackSheet thead {
+    display: none;
+  }
+  .attackSheet tr {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .attackSheet td {
+    border: 0;
+    padding: 4px 0;
+  }
+  .attackSheet td:nth-child(3) {
+    color: var(--green);
+  }
+  .attackSheet .split {
+    flex-wrap: wrap;
+  }
+}
