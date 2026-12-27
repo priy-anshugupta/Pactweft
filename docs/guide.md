@@ -1,6 +1,6 @@
 # Reviewer guide
 
-[Return to the README](../README.md) · [Evaluation methods and results](../EVALUATION.md)
+[Return to the README](../README.md) · [Evaluation methods and results](evaluation.md)
 
 ## Local setup on Windows
 
@@ -11,7 +11,7 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 npm.cmd --prefix web ci
 npm.cmd --prefix web run build
-.venv/Scripts/python -m uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1
+.venv/Scripts/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 Open [the homepage](http://127.0.0.1:8000). Leave the terminal running. Rebuild the web client after frontend changes. The status endpoint is [healthz](http://127.0.0.1:8000/healthz).
@@ -32,12 +32,12 @@ The walkthrough advances in the browser. Keep the tab open until the combined re
 
 | Question | Where to look |
 | --- | --- |
-| Why did this pair win? | [domain.discover](../domain.py) returns the ranked pairs and each exclusion reason. Inspect the **Partners ranked** event. |
-| What was the specialist allowed to do? | [Gateway.grant and Gateway.receive](../identity.py) bind the sender to the run, task, catalog, slot and attempt. |
-| How is good work retained? | [Run.collect](../engine.py) keeps the accepted specialist during one replacement search. If a valid team cannot be assembled, the run is blocked. |
-| How does the dashboard follow a run? | [The API](../app.py) streams server-sent events. [The client](../web/src.tsx) feeds the [handoff view](../web/Collaboration.tsx). The English summaries are templates built from recorded events. |
-| How can an archived answer be checked? | [engine.audit](../engine.py) rechecks signatures and payload, task, catalog and run bindings with the public keys saved in the report. Check issuer mismatches separately from invalid signatures. |
-| What changes future selection? | [storage.roster](../storage.py) reconstructs reputation from workspace history. Credit is capped at 100 and floored at zero. The next-team preview keeps availability constant. |
+| Why did this pair win? | [domain.discover](../backend/domain.py) returns the ranked pairs and each exclusion reason. Inspect the **Partners ranked** event. |
+| What was the specialist allowed to do? | [Gateway.grant and Gateway.receive](../backend/identity.py) bind the sender to the run, task, catalog, slot and attempt. |
+| How is good work retained? | [Run.collect](../backend/engine.py) keeps the accepted specialist during one replacement search. If a valid team cannot be assembled, the run is blocked. |
+| How does the dashboard follow a run? | [The API](../backend/app.py) streams server-sent events. [The client](../web/src/main.tsx) feeds the [handoff view](../web/src/runs/Collaboration.tsx). The English summaries are templates built from recorded events. |
+| How can an archived answer be checked? | [engine.audit](../backend/engine.py) rechecks signatures and payload, task, catalog and run bindings with the public keys saved in the report. Check issuer mismatches separately from invalid signatures. |
+| What changes future selection? | [storage.roster](../backend/storage.py) reconstructs reputation from workspace history. Credit is capped at 100 and floored at zero. The next-team preview keeps availability constant. |
 
 The baseline score is 50. Sample history adds credit from seeded cases. The first two controls turn off ordinary job credit to isolate the attempted abuse. The bad-work case allows normal credit for the replacement team. Signed reviews require a shared collaboration and distinct owners. Even a valid review is a note worth zero points.
 
@@ -48,17 +48,17 @@ Use an activated virtual environment and a built frontend. To run the browser su
 ```powershell
 $env:PACT_DB = Join-Path $env:TEMP ("pactweft-" + [guid]::NewGuid() + ".sqlite")
 $env:PACT_AI = "offline"
-.venv/Scripts/python -m uvicorn app:app --host 127.0.0.1 --port 8732 --workers 1
+.venv/Scripts/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8732 --workers 1
 ```
 
 In another terminal, run the following from the repository root. Edge is the default. Set `BROWSER=chrome` for an installed Chrome browser.
 
 ```sh
-node web/check.mjs
-node web/walkthrough.mjs
+node web/tests/check.mjs
+node web/tests/walkthrough.mjs
 ```
 
-The first script covers regular workflows at 1440, 390, 768 and 1280 pixels. The second exercises replacement, the combined report, refresh, replay, infeasible demand and record correction at desktop and mobile widths. It also checks that the longer walkthrough pacing stays isolated from regular tasks. Set `URL_LOCAL` to use another test port. Run `node web/capture.mjs` to refresh the homepage image from a local instance.
+The first script covers regular workflows at 1440, 390, 768 and 1280 pixels. The second exercises replacement, the combined report, refresh, replay, infeasible demand and record correction at desktop and mobile widths. It also checks that the longer walkthrough pacing stays isolated from regular tasks. Set `URL_LOCAL` to use another test port. Run `node web/scripts/capture.mjs` to refresh the homepage image from a local instance.
 
 ## Optional language providers
 
@@ -74,7 +74,7 @@ The app starts in offline mode locally. The local topic classifier can suggest a
 | `PACT_DB` | Writable SQLite path. Local default is `pact.sqlite`. |
 | `PACT_AI_DAILY_LIMIT` | Process-level provider request limit, default 120 |
 
-Use synthetic prompts only. Keep secrets in server-side configuration. Never put them in browser code or a Git commit. The optional paid check `python verify_live.py` accepts a hidden prompt, uses a temporary database and fails if local matching replaces a live response. It checks two briefs and three questions. The offline suite and GitHub Actions require no model credentials.
+Use synthetic prompts only. Keep secrets in server-side configuration. Never put them in browser code or a Git commit. The optional paid check `python -m scripts.verify_live` accepts a hidden prompt, uses a temporary database and fails if local matching replaces a live response. It checks two briefs and three questions. The offline suite and GitHub Actions require no model credentials.
 
 ## Operational boundaries
 

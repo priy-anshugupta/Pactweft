@@ -16,14 +16,14 @@ jobs:
     env:
       PACT_AI: offline
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22.18.0"
           cache: npm
@@ -33,12 +33,12 @@ jobs:
       - run: npm --prefix web run build
       - run: python -m pytest -q
       - name: Check all three attacks in a fresh database
-        run: PACT_DB="$RUNNER_TEMP/lab.sqlite" python -m lab verify
+        run: PACT_DB="$RUNNER_TEMP/lab.sqlite" python -m backend.lab verify
       - name: Check the bundled site and API together
         run: |
           PACT_DB="$RUNNER_TEMP/smoke.sqlite" python - <<'PY'
           from fastapi.testclient import TestClient
-          from app import app
+          from backend.app import app
 
           with TestClient(app) as client:
               assert client.get("/healthz").json() == {"ok": True}
@@ -47,3 +47,21 @@ jobs:
               assert client.get("/api/v1/session").json()["model"] is None
               assert client.get("/api/v1/agents").status_code == 200
           PY
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and start the packaged application
+        run: docker compose up --build -d
+      - name: Verify the service and frontend paths
+        run: |
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/healthz
+          curl -fsS http://127.0.0.1:8000/ | grep -q '/assets/'
+      - if: failure()
+        run: docker compose logs app
+      - if: always()
+        run: docker compose down
