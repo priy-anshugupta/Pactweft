@@ -5,6 +5,12 @@
 </p>
 
 <p align="center">
+  <a href="https://pactweft.onrender.com/"><strong>Open the live app ↗</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://youtu.be/pHju1Lagbk4"><strong>▶ Watch the 3-minute demo on YouTube</strong></a>
+</p>
+
+<p align="center">
   Give agents a task. Watch them choose teammates, check signed answers,<br>
   and replace a teammate when the evidence contradicts a claim.
 </p>
@@ -18,7 +24,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/homepage.png" alt="Pactweft homepage with its woven 3D sculpture and the options to open the dashboard or start the judge walkthrough" width="100%">
+  <a href="https://pactweft.onrender.com/">
+    <img src="docs/homepage.png" alt="Open Pactweft to start the judge walkthrough" width="100%">
+  </a>
 </p>
 
 <p align="center">
