@@ -102,6 +102,19 @@ def test_hosted_provider(monkeypatch):
     assert asyncio.run(planner.plan("29 people"))["source"] == "AI limit reached"
 
 
+def test_monitor_checks_without_session():
+    with TestClient(server.app) as client:
+        for path in ("/", "/healthz"):
+            response = client.head(path)
+            assert response.status_code == 200
+            assert response.content == b""
+            assert "set-cookie" not in response.headers
+        assert client.head("/api/v1/agents").status_code == 403
+        assert client.get("/api/v1/session").status_code == 200
+        assert client.post("/api/v1/reset/blank", json={}).status_code == 403
+        assert client.post("/api/v1/reset/blank", content=b"x" * 8193).status_code == 413
+
+
 def test_two_hosted_visitors(monkeypatch):
     origin = "https://testserver"
     for module in (planner, server):

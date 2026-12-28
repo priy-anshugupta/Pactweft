@@ -86,7 +86,7 @@ async def guard(request: Request, call_next):
         sid = secrets.token_hex(16)
     request.state.sid = sid
     request.state.csrf = sign("csrf:" + sid)
-    if request.method != "GET":
+    if request.method not in ("GET", "HEAD"):
         size = request.headers.get("content-length", "")
         if (
             not size.isdigit()
@@ -118,7 +118,7 @@ async def guard(request: Request, call_next):
     return response
 
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])
 async def health():
     with store.db() as c:
         c.execute("SELECT id FROM runs LIMIT 1")
